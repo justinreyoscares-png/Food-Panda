@@ -1,0 +1,924 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Food Buddy</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap');
+
+        body { 
+            font-family: 'Montserrat', sans-serif; 
+            background-color: #1B4332; 
+            display: flex; 
+            justify-content: center; 
+            align-items: center; 
+            min-height: 100vh; 
+            margin: 0; 
+        }
+
+        #login-page {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+        }
+
+        .main-title {
+            color: #E9C46A; 
+            font-size: 32px;
+            font-weight: 700;
+            margin-bottom: 30px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            text-align: center;
+        }
+
+        .auth-container {
+            background-color: #2D6A4F; 
+            border-radius: 20px;
+            box-shadow: 0 14px 28px rgba(0,0,0,0.3), 0 10px 10px rgba(0,0,0,0.2);
+            position: relative;
+            overflow: hidden;
+            width: 768px;
+            max-width: 100%;
+            min-height: 480px;
+        }
+
+        .auth-container h2 {
+            font-weight: bold;
+            margin: 0 0 20px;
+            color: #E9C46A; 
+        }
+
+        .auth-container p {
+            font-size: 14px;
+            font-weight: 100;
+            line-height: 20px;
+            letter-spacing: 0.5px;
+            margin: 20px 0 30px;
+            color: #D8F3DC;
+        }
+
+        .auth-container span {
+            font-size: 12px;
+            color: #B7E4C7;
+        }
+
+        .auth-container a {
+            color: #E9C46A;
+            font-size: 14px;
+            text-decoration: none;
+            margin: 15px 0;
+        }
+
+        .auth-container button {
+            border-radius: 20px;
+            border: 1px solid #7F4F24; 
+            background-color: #7F4F24;
+            color: #FFFFFF;
+            font-size: 12px;
+            font-weight: bold;
+            padding: 12px 45px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            transition: all 0.2s ease;
+            cursor: pointer;
+            margin-top: 15px;
+        }
+
+        .auth-container button:hover {
+            background-color: #653D1D;
+            transform: translateY(-2px);
+        }
+
+        .auth-container button:active {
+            transform: scale(0.95);
+        }
+
+        .auth-container button.ghost {
+            background-color: transparent;
+            border-color: #E9C46A;
+            color: #E9C46A;
+        }
+        
+        .auth-container button.ghost:hover {
+            background-color: rgba(233, 196, 106, 0.1);
+            color: #FFFFFF;
+            border-color: #FFFFFF;
+        }
+
+        .form-container {
+            position: absolute;
+            top: 0;
+            height: 100%;
+            transition: all 0.6s ease-in-out;
+        }
+
+        .form-container form {
+            background-color: #24553F; 
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            padding: 0 50px;
+            height: 100%;
+            text-align: center;
+        }
+
+        .form-container input {
+            background-color: #1B4332;
+            border: 1px solid #52B788;
+            padding: 12px 15px;
+            margin: 8px 0;
+            width: 100%;
+            border-radius: 5px;
+            box-sizing: border-box;
+            font-family: 'Montserrat', sans-serif;
+            color: #FFFFFF;
+        }
+
+        .form-container input::placeholder {
+            color: #B7E4C7;
+        }
+
+        .sign-in-container {
+            left: 0;
+            width: 50%;
+            z-index: 2;
+        }
+
+        .auth-container.right-panel-active .sign-in-container {
+            transform: translateX(100%);
+        }
+
+        .sign-up-container {
+            left: 0;
+            width: 50%;
+            opacity: 0;
+            z-index: 1;
+        }
+
+        .auth-container.right-panel-active .sign-up-container {
+            transform: translateX(100%);
+            opacity: 1;
+            z-index: 5;
+            animation: show 0.6s;
+        }
+
+        @keyframes show {
+            0%, 49.99% { opacity: 0; z-index: 1; }
+            50%, 100% { opacity: 1; z-index: 5; }
+        }
+
+        .overlay-container {
+            position: absolute;
+            top: 0;
+            left: 50%;
+            width: 50%;
+            height: 100%;
+            overflow: hidden;
+            transition: transform 0.6s ease-in-out, border-radius 0.6s ease-in-out;
+            z-index: 100;
+            border-radius: 120px 0 0 120px; 
+        }
+
+        .auth-container.right-panel-active .overlay-container {
+            transform: translateX(-100%);
+            border-radius: 0 120px 120px 0;
+        }
+
+        .overlay {
+            background: #2D6A4F;
+            background: -webkit-linear-gradient(to right, #52B788, #2D6A4F);
+            background: linear-gradient(to right, #2D6A4F, #52B788);
+            background-repeat: no-repeat;
+            background-size: cover;
+            background-position: 0 0;
+            color: #FFFFFF;
+            position: relative;
+            left: -100%;
+            height: 100%;
+            width: 200%;
+            transform: translateX(0);
+            transition: transform 0.6s ease-in-out;
+        }
+
+        .auth-container.right-panel-active .overlay {
+            transform: translateX(50%);
+        }
+
+        .overlay-panel {
+            position: absolute;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            padding: 0 40px;
+            text-align: center;
+            top: 0;
+            height: 100%;
+            width: 50%;
+            transform: translateX(0);
+            transition: transform 0.6s ease-in-out;
+            box-sizing: border-box;
+        }
+
+        .overlay-panel h2 {
+            color: #E9C46A;
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.2);
+        }
+
+        .overlay-left {
+            transform: translateX(-20%);
+        }
+
+        .auth-container.right-panel-active .overlay-left {
+            transform: translateX(0);
+        }
+
+        .overlay-right {
+            right: 0;
+            transform: translateX(0);
+        }
+
+        .auth-container.right-panel-active .overlay-right {
+            transform: translateX(20%);
+        }
+
+        .success-msg {
+            color: #E9C46A;
+            font-size: 12px;
+            margin-top: 10px;
+            font-weight: bold;
+            display: none;
+        }
+
+        .error-msg {
+            color: #E76F51; 
+            font-size: 12px;
+            margin-top: 10px;
+            font-weight: bold;
+            display: none;
+        }
+
+        .box { 
+            background: #2D6A4F; 
+            padding: 35px; 
+            border-radius: 20px; 
+            box-shadow: 0 15px 30px rgba(0,0,0,0.4); 
+            width: 800px; 
+            color: #FFFFFF;
+            position: relative;
+        }
+        .hidden { display: none !important; }
+        
+        .price-container {
+            display: flex; align-items: center; border: 1px solid #52B788; border-radius: 5px; padding: 0 6px; background: #1B4332; width: 95px; height: 35px; box-sizing: border-box; flex-shrink: 0;
+        }
+        .price-container span { font-weight: bold; color: #FFFFFF; font-size: 14px; user-select: none; }
+        .price-input { width: 100%; border: none; outline: none; text-align: center; font-weight: bold; font-size: 14px; background: transparent; padding: 0; color: #FFFFFF;}
+        .price-input::-webkit-outer-spin-button, .price-input::-webkit-inner-spin-button { -webkit-appearance: none; appearance: none; margin: 0; }
+        .price-input[type=number] { -moz-appearance: textfield; appearance: textfield; }
+
+        .qty-select {
+            background-color: #1B4332;
+            border: 1px solid #52B788;
+            color: #FFFFFF;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: bold;
+            font-size: 13px;
+            border-radius: 5px;
+            height: 35px;
+            padding: 0 6px;
+            outline: none;
+            cursor: pointer;
+            flex-shrink: 0;
+            text-align: center;
+        }
+        .qty-select option {
+            background-color: #1B4332;
+            color: #FFFFFF;
+        }
+
+        .main-content-layout {
+            display: flex;
+            gap: 20px;
+        }
+
+        .side-nav {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            width: 150px;
+            flex-shrink: 0;
+        }
+
+        .filter-btn { 
+            padding: 12px 10px; 
+            font-size: 14px; 
+            font-weight: bold; 
+            border: 1px solid #40916C; 
+            border-radius: 6px; 
+            background: #2D6A4F; 
+            color: #FFFFFF; 
+            cursor: pointer; 
+            text-align: center; 
+            transition: all 0.3s ease; 
+        }
+        .filter-btn:hover { background-color: #40916C; border-color: #52B788; transform: translateY(-1px); }
+        .filter-btn.active { background-color: #52B788; color: white; border-color: #52B788; } 
+
+        .menu-container-area {
+            flex-grow: 1;
+        }
+
+        .scroll-area { height: 400px; overflow-y: auto; margin-bottom: 20px; border-bottom: 2px solid #52B788; padding-right: 10px; }
+        .menu-item { display: flex; align-items: flex-start; gap: 10px; margin-bottom: 20px; }
+        .img-btn { width: 70px; height: 70px; border: 2px dashed #52B788; display: flex; align-items: center; justify-content: center; font-size: 10px; cursor: pointer; text-align: center; flex-shrink: 0; border-radius: 8px; color: #D8F3DC; background: #1B4332;}
+        .input-group { display: flex; align-items: center; gap: 8px; margin-top: 5px; flex-grow: 1; }
+        .input-group input[type="text"] { width: 100%; padding: 8px; border: 1px solid #52B788; border-radius: 5px; color: #FFFFFF; background: #1B4332; }
+        .input-group input[type="text"]::placeholder { color: #B7E4C7; }
+        
+        .custom-checkbox {
+            appearance: none; -webkit-appearance: none; width: 35px; height: 35px; border: 2px solid #52B788; border-radius: 5px; outline: none; cursor: pointer; display: flex; align-items: center; justify-content: center; background-color: #1B4332; flex-shrink: 0; transition: all 0.2s ease;
+        }
+        .custom-checkbox:checked { background-color: #52B788; border-color: #52B788; }
+        .custom-checkbox:checked::after { content: "✔"; color: white; font-size: 16px; font-weight: bold; }
+
+        .plus-btn { 
+            width: 35px; 
+            height: 35px; 
+            background-color: #A3E635; 
+            color: #1B4332; 
+            border: none; 
+            border-radius: 5px; 
+            cursor: pointer; 
+            font-size: 22px; 
+            font-weight: bold; 
+            display: flex; 
+            align-items: center; 
+            justify-content: center; 
+            flex-shrink: 0; 
+            transition: all 0.2s ease;
+        }
+        .plus-btn:hover { 
+            background-color: #BEF264; 
+            transform: scale(1.05); 
+        }
+
+        .delete-item-btn {
+            background-color: #E76F51; 
+            color: white;
+            border: none;
+            border-radius: 4px;
+            padding: 4px 8px;
+            font-size: 11px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        .delete-item-btn:hover {
+            background-color: #d65a3b;
+        }
+
+        .footer-btns { display: flex; justify-content: flex-end; gap: 10px; }
+        
+        .app-btn { padding: 12px 25px; border: none; border-radius: 8px; cursor: pointer; font-weight: bold; font-family: 'Montserrat', sans-serif; transition: all 0.2s ease;}
+        .app-btn:hover { transform: translateY(-2px); box-shadow: 0 4px 10px rgba(0,0,0,0.2); }
+        
+        .buy-btn { background-color: #7F4F24; color: white; } 
+        .buy-btn:hover { background-color: #653D1D; }
+
+        .view-btn { background-color: #E9C46A; color: #5C4033; } 
+        .view-btn:hover { background-color: #dec055; }
+
+        .order-list-item { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; border-bottom: 1px solid #52B788; padding-bottom: 10px; color: #FFFFFF; }
+        .order-info { display: flex; align-items: center; gap: 10px; }
+        .receipt-total-bar { display: flex; justify-content: space-between; font-size: 18px; font-weight: bold; padding: 15px 0; border-top: 2px solid #52B788; margin-top: 10px; color: #FFFFFF;}
+
+        .history-icon-btn {
+            position: absolute;
+            top: 25px;
+            right: 35px;
+            background-color: #1B4332;
+            border: 1px solid #52B788;
+            color: #E9C46A;
+            width: 40px;
+            height: 40px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s ease;
+        }
+        .history-icon-btn:hover {
+            background-color: #52B788;
+            color: #FFFFFF;
+            transform: translateY(-2px);
+        }
+
+        .logout-icon-btn {
+            position: absolute;
+            top: 25px;
+            right: 85px;
+            background-color: #1B4332;
+            border: 1px solid #E76F51;
+            width: 40px;
+            height: 40px;
+            border-radius: 8px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s ease;
+        }
+        .logout-icon-btn:hover {
+            background-color: #E76F51;
+            transform: translateY(-2px);
+        }
+        .logout-icon-btn:hover svg {
+            fill: #FFFFFF;
+        }
+
+        .red-trash-btn {
+            position: absolute;
+            top: 25px;
+            right: 35px;
+            background-color: #1B4332;
+            border: 1px solid #E76F51;
+            width: 40px;
+            height: 40px;
+            border-radius: 8px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s ease;
+        }
+        .red-trash-btn:hover {
+            background-color: #E76F51;
+            transform: translateY(-2px);
+        }
+        .red-trash-btn:hover svg {
+            fill: #FFFFFF;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="login-page">
+        <h1 class="main-title">CSJ FOOD BUDDY APP</h1>
+        
+        <div class="auth-container" id="auth-container">
+            <div class="form-container sign-up-container">
+                <form onsubmit="event.preventDefault(); saveAccount();">
+                    <h2>Create Account</h2>
+                    <input type="text" id="new-user" placeholder="User ID" required />
+                    <input type="password" id="new-pass" placeholder="Password" required />
+                    <button type="submit">Sign Up</button>
+                    <div id="signup-msg" class="success-msg">✓ Account created successfully! Please click Login.</div>
+                </form>
+            </div>
+
+            <div class="form-container sign-in-container">
+                <form onsubmit="event.preventDefault(); login();">
+                    <h2>Login</h2>
+                    <input type="text" id="log-user" placeholder="User ID" required />
+                    <input type="password" id="log-pass" placeholder="Password" required />
+                    <button type="submit">Login</button>
+                    <div id="login-error" class="error-msg">Invalid Login. Try creating an account first.</div>
+                </form>
+            </div>
+
+            <div class="overlay-container">
+                <div class="overlay">
+                    <div class="overlay-panel overlay-left">
+                        <h2>Welcome Back!</h2>
+                        <button type="button" class="ghost" id="signIn" onclick="showLogin()">Login</button>
+                    </div>
+                    <div class="overlay-panel overlay-right">
+                        <h2>Hello, Friend!</h2>
+                        <button type="button" class="ghost" id="signUp" onclick="showSignup()">Sign Up</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="menu-box" class="box hidden">
+        <!-- Logout Button with Custom Door/Arrow SVG -->
+        <button class="logout-icon-btn" onclick="logout()" title="Logout">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="#E76F51" xmlns="http://www.w3.org/2000/svg">
+                <path d="M19.5 3H9.5C8.39543 3 7.5 3.89543 7.5 5V9H9.5V5H19.5V19H9.5V15H7.5V19C7.5 20.1046 8.39543 21 9.5 21H19.5C20.6046 21 21.5 20.1046 21.5 19V5C21.5 3.89543 20.6046 3 19.5 3Z"/>
+                <path d="M10.2929 12.7071L6.29289 16.7071C5.90237 17.0976 5.2692 17.0976 4.87868 16.7071C4.48816 16.3166 4.48816 15.6834 4.87868 15.2929L7.17157 13H1C0.447715 13 0 12.5523 0 12C0 11.4477 0.447715 11 1 11H7.17157L4.87868 8.70711C4.48816 8.31658 4.48816 7.68342 4.87868 7.29289C5.2692 6.90237 5.90237 6.90237 6.29289 7.29289L10.2929 11.2929C10.6834 11.6834 10.6834 12.3166 10.2929 12.7071Z"/>
+            </svg>
+        </button>
+
+        <!-- Transaction History Button -->
+        <button class="history-icon-btn" onclick="openHistory()" title="Transaction History">
+            <span>📋</span>
+        </button>
+
+        <h3 style="color: #FFFFFF; margin-top: 0; margin-bottom: 20px;">Menu Items</h3>
+        
+        <div class="main-content-layout">
+            <div class="side-nav">
+                <button class="filter-btn active" id="btn-foods" onclick="filterMenu('Foods', this)">Foods</button>
+                <button class="filter-btn" id="btn-drinks" onclick="filterMenu('Drinks', this)">Drinks</button>
+                <button class="filter-btn" id="btn-dessert" onclick="filterMenu('Dessert', this)">Dessert</button>
+            </div>
+
+            <div class="menu-container-area">
+                <div class="scroll-area" id="menu-list"></div>
+                <div class="footer-btns">
+                    <button class="app-btn buy-btn" onclick="checkoutCheckedItems()">Buy Selected</button>
+                    <button class="app-btn view-btn" onclick="openViewOrder()">View Cart</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="view-order-box" class="box hidden" style="width: 550px;">
+        <h3 style="color: #FFFFFF; margin-top: 0;">Cart Summary</h3>
+        <div class="scroll-area" id="order-items-list"></div>
+        <div style="display: flex; gap: 10px;">
+            <button class="app-btn" style="flex:1; background-color:#52B788; color:#FFFFFF;" onclick="backToMenu()">Back</button>
+            <button class="app-btn buy-btn" style="flex:1;" onclick="checkoutCart()">Confirm Order</button>
+        </div>
+    </div>
+
+    <div id="receipt-box" class="box hidden" style="width: 550px;">
+        <h3 style="text-align: center; color: #52B788; margin-top: 0;">✓ Order Confirmed</h3>
+        <div class="scroll-area" id="receipt-items-list"></div>
+        <div class="receipt-total-bar">
+            <span>Total:</span>
+            <span>₱<span id="receipt-total">0.00</span></span>
+        </div>
+        <button class="app-btn buy-btn" style="width: 100%; margin-top:10px;" onclick="closeReceipt()">Done</button>
+    </div>
+
+    <div id="history-box" class="box hidden" style="width: 550px;">
+        <button class="red-trash-btn" onclick="clearTransactionHistory()" title="Clear History">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="#E76F51" xmlns="http://www.w3.org/2000/svg">
+                <path d="M19.5 5.5H16.5V4.75C16.5 3.78 15.72 3 14.75 3H9.25C8.28 3 7.5 3.78 7.5 4.75V5.5H4.5C4.22 5.5 4 5.72 4 6C4 6.28 4.22 6.5 4.5 6.5H5.06L6.15 19.12C6.23 20.12 7.06 20.9 8.06 20.9H15.94C16.94 20.9 17.77 20.12 17.85 19.12L18.94 6.5H19.5C19.78 6.5 20 6.28 20 6C20 5.72 19.78 5.5 19.5 5.5ZM8.5 4.75C8.5 4.34 8.84 4 9.25 4H14.75C15.16 4 15.5 4.34 15.5 4.75V5.5H8.5V4.75ZM16.84 19.04C16.81 19.4 16.51 19.9 15.94 19.9H8.06C7.49 19.9 7.19 19.4 7.16 19.04L6.08 6.5H17.92L16.84 19.04Z"/>
+                <path d="M10 9.5C10 9.22 9.78 9 9.5 9C9.22 9 9 9.22 9 9.5V16.5C9 16.78 9.22 17 9.5 17C9.78 17 10 16.78 10 16.5V9.5Z"/>
+                <path d="M15 9.5C15 9.22 14.78 9 14.5 9C14.22 9 14 9.22 14 9.5V16.5C14 16.78 14.22 17 14.5 17C14.78 17 15 16.78 15 16.5V9.5Z"/>
+            </svg>
+        </button>
+
+        <h3 style="color: #E9C46A; margin-top: 0;">Transaction History</h3>
+        <div class="scroll-area" id="history-items-list"></div>
+        <button class="app-btn" style="width: 100%; background-color:#52B788; color:#FFFFFF;" onclick="closeHistory()">Back to Menu</button>
+    </div>
+
+    <script>
+        function showSignup() {
+            document.getElementById('auth-container').classList.add("right-panel-active");
+            document.getElementById('signup-msg').style.display = 'none';
+            document.getElementById('login-error').style.display = 'none'; 
+        }
+
+        function showLogin() {
+            document.getElementById('auth-container').classList.remove("right-panel-active");
+            document.getElementById('login-error').style.display = 'none';
+        }
+
+        let cart = {}; 
+        let transactionHistory = []; 
+        let selectedCategories = {}; 
+        let imagesData = {};
+        let itemNames = {};
+        let itemPrices = {};
+        let itemQuantities = {};
+        let itemChecked = {};
+        let currentFilter = 'Foods';
+
+        function saveAccount() {
+            const user = document.getElementById('new-user').value;
+            const pass = document.getElementById('new-pass').value;
+            if(user && pass) {
+                localStorage.setItem(user, pass);
+                const msg = document.getElementById('signup-msg');
+                msg.style.display = 'block';
+                document.getElementById('new-user').value = '';
+                document.getElementById('new-pass').value = '';
+                document.getElementById('log-user').value = '';
+                document.getElementById('log-pass').value = '';
+            }
+        }
+
+        function login() {
+            const user = document.getElementById('log-user').value;
+            const pass = document.getElementById('log-pass').value;
+
+            if((localStorage.getItem(user) === pass && user !== "") || (user === "admin" && pass === "admin")) {
+                document.getElementById('login-error').style.display = 'none';
+                document.getElementById('login-page').classList.add('hidden');
+                document.getElementById('menu-box').classList.remove('hidden');
+                renderMenu();
+            } else { 
+                document.getElementById('login-error').style.display = 'block';
+            }
+        }
+
+        function logout() {
+            document.getElementById('menu-box').classList.add('hidden');
+            document.getElementById('login-page').classList.remove('hidden');
+            document.getElementById('log-user').value = '';
+            document.getElementById('log-pass').value = '';
+        }
+
+        for (let i = 1; i <= 10; i++) {
+            selectedCategories[i] = (i <= 4) ? 'Foods' : (i <= 7 ? 'Drinks' : 'Dessert');
+            itemNames[i] = `Menu Item ${i}`;
+            itemPrices[i] = ``;
+            itemQuantities[i] = 1;
+            itemChecked[i] = false;
+        }
+
+        function filterMenu(category, btn) {
+            currentFilter = category;
+            const buttons = document.getElementsByClassName('filter-btn');
+            for(let b of buttons) { b.classList.remove('active'); }
+            btn.classList.add('active');
+            renderMenu();
+        }
+
+        function renderMenu() {
+            const menuList = document.getElementById('menu-list');
+            menuList.innerHTML = '';
+
+            for (let i = 1; i <= 10; i++) {
+                if (selectedCategories[i] !== currentFilter) continue;
+
+                let optionsHtml = '';
+                for (let q = 1; q <= 10; q++) {
+                    optionsHtml += `<option value="${q}" ${itemQuantities[i] == q ? 'selected' : ''}>${q}x</option>`;
+                }
+
+                const item = document.createElement('div');
+                item.className = 'menu-item';
+                item.innerHTML = `
+                    <div>
+                        <input type="file" id="file-${i}" class="hidden" accept="image/*" onchange="previewImage(event, ${i})">
+                        <label for="file-${i}" class="img-btn" id="label-${i}">
+                            ${imagesData[i] ? `<img src="${imagesData[i]}" style="width:100%; height:100%; object-fit:cover; border-radius:6px;">` : 'Upload'}
+                        </label>
+                    </div>
+                    <div style="flex-grow: 1;">
+                        <div class="input-group">
+                            <input type="text" id="name-${i}" placeholder="Item Name" value="${itemNames[i]}" oninput="itemNames[${i}]=this.value">
+                            
+                            <select class="qty-select" id="qty-${i}" onchange="itemQuantities[${i}]=parseInt(this.value)">
+                                ${optionsHtml}
+                            </select>
+
+                            <div class="price-container">
+                                <span>₱</span>
+                                <input type="number" class="price-input" id="price-${i}" placeholder="0" value="${itemPrices[i]}" oninput="itemPrices[${i}]=this.value">
+                            </div>
+                            <input type="checkbox" id="select-${i}" class="custom-checkbox" ${itemChecked[i] ? 'checked' : ''} onchange="itemChecked[${i}]=this.checked">
+                            <button class="plus-btn" onclick="addToOrder(${i})">+</button>
+                        </div>
+                    </div>
+                `;
+                menuList.appendChild(item);
+            }
+        }
+
+        function previewImage(event, id) {
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                imagesData[id] = e.target.result;
+                const label = document.getElementById('label-' + id);
+                if(label) {
+                    label.innerHTML = `<img src="${e.target.result}" style="width:100%; height:100%; object-fit:cover; border-radius:6px;">`;
+                }
+            }
+            reader.readAsDataURL(event.target.files[0]);
+        }
+
+        function addToOrder(id) {
+            const name = itemNames[id] || `Menu Item ${id}`;
+            const category = selectedCategories[id];
+            const image = imagesData[id] || '';
+            const price = parseFloat(itemPrices[id]) || 0;
+            const qty = parseInt(itemQuantities[id]) || 1;
+
+            if (cart[name]) {
+                cart[name].quantity += qty;
+            } else {
+                cart[name] = { name, category, image, price, quantity: qty };
+            }
+        }
+
+        function removeFromCart(key) {
+            delete cart[key];
+            openViewOrder(); 
+        }
+
+        function openViewOrder() {
+            document.getElementById('menu-box').classList.add('hidden');
+            document.getElementById('view-order-box').classList.remove('hidden');
+
+            const orderList = document.getElementById('order-items-list');
+            orderList.innerHTML = '';
+            const keys = Object.keys(cart);
+            
+            if (keys.length === 0) {
+                orderList.innerHTML = '<p style="text-align:center; color:#D8F3DC; margin-top: 50px;">Your cart is empty.</p>';
+                return;
+            }
+            
+            keys.forEach(key => {
+                const item = cart[key];
+                const orderDiv = document.createElement('div');
+                orderDiv.className = 'order-list-item';
+                orderDiv.innerHTML = `
+                    <div class="order-info">
+                        <div style="width: 50px; height: 50px; background: #1B4332; border-radius: 6px; display: flex; align-items: center; justify-content: center; font-size: 9px; overflow:hidden;">
+                            ${item.image ? `<img src="${item.image}" style="width:100%; height:100%; object-fit:cover;">` : 'Img'}
+                        </div>
+                        <div><strong>${item.name}</strong><br><small style="color: #B7E4C7;">${item.category}</small></div>
+                    </div>
+                    <div style="display: flex; align-items: center; gap: 8px;">
+                        <button class="delete-item-btn" onclick="removeFromCart('${key}')">Delete</button>
+                        <div style="text-align:right;">
+                            <span style="font-weight: bold; color: #FFFFFF;">₱${(item.price * item.quantity).toFixed(2)}</span><br>
+                            <span style="background: #E9C46A; color: #5C4033; padding: 2px 6px; border-radius: 4px; font-weight: bold; font-size:12px;">x${item.quantity}</span>
+                        </div>
+                    </div>
+                `;
+                orderList.appendChild(orderDiv);
+            });
+        }
+
+        function backToMenu() {
+            document.getElementById('view-order-box').classList.add('hidden');
+            document.getElementById('menu-box').classList.remove('hidden');
+            renderMenu();
+        }
+
+        function checkoutCheckedItems() {
+            let total = 0;
+            let hasCheckedItems = false;
+            const receiptList = document.getElementById('receipt-items-list');
+            receiptList.innerHTML = '';
+            let currentTransactionItems = [];
+
+            for (let i = 1; i <= 10; i++) {
+                if (itemChecked[i]) {
+                    hasCheckedItems = true;
+                    let price = parseFloat(itemPrices[i]) || 0;
+                    let qty = parseInt(itemQuantities[i]) || 1;
+                    let itemTotal = price * qty;
+                    total += itemTotal;
+
+                    currentTransactionItems.push({
+                        name: itemNames[i],
+                        category: selectedCategories[i],
+                        price: price,
+                        quantity: qty,
+                        image: imagesData[i] || ''
+                    });
+
+                    receiptList.innerHTML += `
+                        <div class="order-list-item">
+                            <div class="order-info">
+                                <div style="width: 50px; height: 50px; background: #1B4332; border-radius: 6px; display: flex; align-items: center; justify-content: center; font-size: 9px; overflow:hidden;">
+                                    ${imagesData[i] ? `<img src="${imagesData[i]}" style="width:100%; height:100%; object-fit:cover;">` : 'Img'}
+                                </div>
+                                <div><strong>${itemNames[i]}</strong> <span style="color:#B7E4C7; font-weight:bold;">(x${qty})</span><br><small style="color: #B7E4C7;">${selectedCategories[i]}</small></div>
+                            </div>
+                            <span style="font-weight: bold; color: #FFFFFF;">₱${itemTotal.toFixed(2)}</span>
+                        </div>
+                    `;
+                }
+            }
+
+            if (!hasCheckedItems) {
+                alert('Please check at least one item box to buy!');
+                return;
+            }
+
+            transactionHistory.push({
+                date: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' }),
+                items: currentTransactionItems,
+                total: total
+            });
+
+            document.getElementById('receipt-total').innerText = total.toFixed(2);
+            document.getElementById('menu-box').classList.add('hidden');
+            document.getElementById('receipt-box').classList.remove('hidden');
+        }
+
+        function checkoutCart() {
+            if (Object.keys(cart).length === 0) { alert('Your order list is empty!'); return; }
+            
+            let total = 0;
+            const receiptList = document.getElementById('receipt-items-list');
+            receiptList.innerHTML = '';
+            let currentTransactionItems = [];
+
+            Object.keys(cart).forEach(key => {
+                const item = cart[key];
+                let itemTotal = item.price * item.quantity;
+                total += itemTotal;
+                
+                currentTransactionItems.push(item);
+
+                receiptList.innerHTML += `
+                    <div class="order-list-item">
+                        <div class="order-info">
+                            <div style="width: 50px; height: 50px; background: #1B4332; border-radius: 6px; display: flex; align-items: center; justify-content: center; font-size: 9px; overflow:hidden;">
+                                ${item.image ? `<img src="${item.image}" style="width:100%; height:100%; object-fit:cover;">` : 'Img'}
+                            </div>
+                            <div><strong>${item.name}</strong> <span style="color:#B7E4C7; font-weight:bold;">(x${item.quantity})</span><br><small style="color: #B7E4C7;">${item.category}</small></div>
+                        </div>
+                        <span style="font-weight: bold; color: #FFFFFF;">₱${itemTotal.toFixed(2)}</span>
+                    </div>
+                `;
+            });
+
+            transactionHistory.push({
+                date: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' }),
+                items: currentTransactionItems,
+                total: total
+            });
+
+            cart = {}; 
+            document.getElementById('receipt-total').innerText = total.toFixed(2);
+            document.getElementById('view-order-box').classList.add('hidden');
+            document.getElementById('receipt-box').classList.remove('hidden');
+        }
+
+        function closeReceipt() {
+            for (let i = 1; i <= 10; i++) {
+                itemChecked[i] = false;
+            }
+            
+            document.getElementById('receipt-box').classList.add('hidden');
+            document.getElementById('menu-box').classList.remove('hidden');
+            renderMenu();
+        }
+
+        function openHistory() {
+            document.getElementById('menu-box').classList.add('hidden');
+            document.getElementById('history-box').classList.remove('hidden');
+            renderHistoryList();
+        }
+
+        function renderHistoryList() {
+            const historyList = document.getElementById('history-items-list');
+            historyList.innerHTML = '';
+
+            if (transactionHistory.length === 0) {
+                historyList.innerHTML = '<p style="text-align:center; color:#D8F3DC; margin-top: 50px;">No past transactions found.</p>';
+                return;
+            }
+
+            transactionHistory.forEach((tx, index) => {
+                let txDiv = document.createElement('div');
+                txDiv.style.marginBottom = "20px";
+                txDiv.style.borderBottom = "2px solid #52B788";
+                txDiv.style.paddingBottom = "10px";
+
+                let itemsHtml = tx.items.map(item => `
+                    <div style="display:flex; justify-content:space-between; font-size:13px; color:#D8F3DC; margin: 4px 0;">
+                        <span>${item.name} (x${item.quantity})</span>
+                        <span>₱${(item.price * item.quantity).toFixed(2)}</span>
+                    </div>
+                `).join('');
+
+                txDiv.innerHTML = `
+                    <div style="display:flex; justify-content:space-between; font-weight:bold; color:#E9C46A; margin-bottom: 6px;">
+                        <span>Transaction #${index + 1}</span>
+                        <span style="font-size:12px; color:#B7E4C7;">${tx.date}</span>
+                    </div>
+                    ${itemsHtml}
+                    <div style="display:flex; justify-content:space-between; font-weight:bold; color:#FFFFFF; margin-top: 8px; border-top: 1px dashed #52B788; padding-top: 4px;">
+                        <span>Total:</span>
+                        <span>₱${tx.total.toFixed(2)}</span>
+                    </div>
+                `;
+                historyList.appendChild(txDiv);
+            });
+        }
+
+        function clearTransactionHistory() {
+            transactionHistory = [];
+            renderHistoryList();
+        }
+
+        function closeHistory() {
+            document.getElementById('history-box').classList.add('hidden');
+            document.getElementById('menu-box').classList.remove('hidden');
+            renderMenu();
+        }
+    </script>
+</body>
+</html>
